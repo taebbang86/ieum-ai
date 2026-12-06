@@ -291,6 +291,21 @@ svg { display: block; }
   #scr-title .title-actions { justify-content: center; }
   #scr-title .title-lead { margin-left: auto; margin-right: auto; }
 }
+@media (min-width: 901px) {
+  .panel:has(.feature-view) .fcards { gap: 10px; }
+  .panel:has(.feature-view) .fcard { flex-direction: row; justify-content: center; gap: 8px; min-height: 54px; padding: 6px 10px; border-radius: 14px; }
+  .panel:has(.feature-view) .fcard .fic { width: 28px; height: 28px; }
+  .panel:has(.feature-view) .fcard .fname { font-size: 18px; }
+  .panel:has(.feature-view) .fcard .fstate { font-size: 12px; padding: 1px 7px; }
+  .invest.feature-view { margin-top: 12px; align-items: start; }
+  .panel .invest.feature-view:not(.officer):not(.install-pre) > .scene-box { max-width: calc((min(646px, 88vh) - 300px) * 4 / 3); max-width: calc((min(646px, 88dvh) - 300px) * 4 / 3); }
+  .invest.feature-view .mock-note { margin: 4px 0 0; font-size: 14px; }
+  .invest.feature-view .qtitle { margin: 0 0 4px; }
+  .invest.feature-view .lead { margin: 0 0 8px; font-size: 19px; line-height: 1.5; }
+  .invest.feature-view .mod-fixed { margin: 6px 0; padding: 8px 12px; font-size: 17px; line-height: 1.45; }
+  .invest.feature-view .mini-list { margin: 6px 0; font-size: 18px; line-height: 1.5; }
+  .invest.feature-view .note { margin: 4px 0 0; font-size: 15px; }
+}
 .locked .choice { pointer-events: none; }
 .locked .choice:not(.selected) { opacity: .45; }
 .co-n { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #1F6B70; color: #fff; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
@@ -3537,7 +3552,7 @@ body.reduce-motion svg * { animation: none !important; }
   /* Esc: 포커스가 어디에 있든 맨 위 창을 닫는다(닫을 수 없는 창은 제외) */
   Modal.escape = function () { const top = Modal.top(); if (!top) return false; if (top.opt.closable !== false) Modal.close(top.id); return true; };
   function focusables(root) { return $$("button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])", root).filter(el => el.offsetParent !== null || el === document.activeElement); }
-  function focusFirst(m) { if (!$("[data-autofocus]", m.panel) && $(".body .choice", m.panel)) { m.panel.tabIndex = -1; m.panel.style.outline = "none"; try { m.panel.focus({ preventScroll: true }); } catch (e) { /* ignore */ } return; } const pref = $("[data-autofocus]", m.panel) || $(".body .choice", m.panel) || $(".body button, .body [tabindex]", m.panel) || $("footer button", m.panel) || $("header button", m.panel); if (pref) { try { pref.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }
+  function focusFirst(m) { if (!$("[data-autofocus]", m.panel) && $(".body .choice, .body .fcard", m.panel)) { m.panel.tabIndex = -1; m.panel.style.outline = "none"; try { m.panel.focus({ preventScroll: true }); } catch (e) { /* ignore */ } return; } const pref = $("[data-autofocus]", m.panel) || $(".body .choice", m.panel) || $(".body button, .body [tabindex]", m.panel) || $("footer button", m.panel) || $("header button", m.panel); if (pref) { try { pref.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }
   function trapTab(e, panel) {
     const f = focusables(panel); if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
@@ -3684,7 +3699,7 @@ body.reduce-motion svg * { animation: none !important; }
       const CAT_DESC = { recognize: "사진이나 목소리가 무엇인지 알아봐요.", judge: "여러 가지 가운데 알맞은 것을 골라 줘요.", learn: "많은 자료에서 공통점과 특징을 찾아 배워요.", create: "배운 것을 바탕으로 글이나 그림을 새로 만들어요." };
       const feats = cats.length
         ? `<p class="feat-h">이 AI가 하는 일</p><div class="feat-cards n${cats.length}">${cats.map(c => `<div class="feat-card ${c}"><span class="feat-ic">${ic(D.CATS[c].icon)}</span><strong>${esc(D.CATS[c].name)}</strong><span class="feat-d">${esc(CAT_DESC[c])}</span></div>`).join("")}</div>`
-        : `<p class="feat-line">${q.answer === "unknown" ? "AI인지 알기 어려워요.<br>설명이 더 있어야 알 수 있어요." : `<span class="nonai-tag">AI가 사용되지 않은 곳</span><strong class="nonai-main">늘 정해진 대로 움직여요.</strong>${NONAI_NOTE[q.id] ? `<span class="nonai-note">${NONAI_NOTE[q.id].map(esc).join("<br>")}</span>` : ""}`}</p>`;
+        : `<p class="feat-line">${q.answer === "unknown" ? "AI인지 알기 어려워요.<br>설명이 더 있어야 알 수 있어요." : `<span class="nonai-tag">AI가 사용되지 않은 곳</span><strong class="nonai-main">판단하지 않고 늘 같은 방식으로 움직여요.</strong>${NONAI_NOTE[q.id] ? `<span class="nonai-note">${NONAI_NOTE[q.id].map(esc).join("<br>")}</span>` : ""}`}</p>`;
       right = `<div class="rec-card">${rec.recorded ? `<div class="verdict"><span class="rec-done">${ic("check")}기록됨</span></div>` : ""}${feats}</div>`;
     }
     const controls = hasVariant && clue ? `<div class="toggle-row" role="group" aria-label="다가가기 전과 뒤 보기"><button type="button" class="tgl ${inv.variant === "before" ? "on" : ""}" data-variant="before">다가가기 전</button><button type="button" class="tgl ${inv.variant === "after" ? "on" : ""}" data-variant="after">다가간 뒤</button></div>` : "";
